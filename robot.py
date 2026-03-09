@@ -24,6 +24,10 @@ class Robot(object):
         self.tts_service = session.service("ALTextToSpeech")
         self.sound_recorder = session.service("ALAudioDevice")
 
-        # TODO: Untested: http://doc.aldebaran.com/2-4/naoqi/vision/alphotocapture.html#alphotocapture
-        # http://doc.aldebaran.com/2-4/naoqi/vision/alphotocapture-api.html#ALPhotoCaptureProxy::takePicture__ssCR.ssCR
         self.photo_capture = session.service("ALPhotoCapture")
+
+    def take_picture(self, n_images, extension):
+        self.photo_capture.setResolution(2) # Sets to VGA res, which I believe is the highest we can go
+        self.photo_capture.setPictureFormat(extension)
+        photo_paths = self.photo_capture.takePictures(n_images, self.nao_image_path, "capture")
+        return photo_paths[0]
