@@ -1,6 +1,8 @@
 import base64
 from enum import Enum
 
+import file_helpers
+
 
 class Roles(Enum):
     assistant = 1,
@@ -22,16 +24,26 @@ def add_to_chat(chat: list, message_text, role="assistant"):
     chat.append(message)
     return chat
 
-def add_audio_to_chat(chat: list, audio_encoding, message_text, role="user", audio_format="mp3"):
+def transcribe_and_add_audio_to_chat(chat: list, audio_path, whisper_model, role="user"):
+    message = file_helpers.transcribe_audio(audio_path, whisper_model)
+    chat = add_to_chat(chat, message, role)
+
+    return chat
+
+def add_image_to_chat(chat: list, image_path, message_text, role="user"):
+    with open(image_path, "rb") as image:
+        encoded_image = base64.b64encode(image.read()).decode('utf-8')
+
+    url = "data:image/jpeg;base64," + str(encoded_image)
+
     message = {
                 "role": role,
                 "content": [
                     {"type": "text", "text": message_text},
                     {
-                        "type": "input_audio",
-                        "input_audio": {
-                            "data": audio_encoding,
-                            "format": audio_format  # <--- Now set to 'mp3'
+                        "type": "image_url",
+                        "image_url": {
+                            "url": url
                         }
                     }
                 ]
@@ -41,13 +53,7 @@ def add_audio_to_chat(chat: list, audio_encoding, message_text, role="user", aud
 
     return chat
 
-def send_audio(chat, audio_path, text, client, gpt_model, add_response_to_chat=False):
-    # Open the audio file and convert to base64
-    with open(audio_path, "rb") as f:
-        audio_data = f.read()
-        audio_b64 = base64.b64encode(audio_data).decode()
-
-    chat = add_audio_to_chat(chat, audio_b64, text, audio_format="wav")
+def send_chat(chat, client, gpt_model, add_response_to_chat=False):
     response = client.chat.completions.create(model=gpt_model, messages=chat)
     message = response.choices[0].message.content
 

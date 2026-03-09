@@ -12,7 +12,9 @@ class Robot(object):
 
     def __init__(self, session, token, model, ip):
         with open("systemprompt.txt") as f:
-            chat = openai_helpers.add_to_chat(self.chat, f.read(), openai_helpers.Roles.system.name)
+            self.chat = openai_helpers.add_to_chat(self.chat, f.read(), openai_helpers.Roles.system.name)
+
+        self.client = OpenAI(api_key=token)
 
         # Init services
         self.motion_service = session.service("ALMotion")
