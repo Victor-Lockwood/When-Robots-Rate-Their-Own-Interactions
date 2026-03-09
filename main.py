@@ -1,3 +1,5 @@
+import time
+
 import qi
 import sys
 import os
@@ -31,12 +33,21 @@ if __name__ == '__main__':
 
     robot = robot.Robot(session, GPT_TOKEN, GPT_MODEL, ROBOT_IP)
 
-    robot.tts_service.say("Taking pictures...")
-    extension = "jpg"
-    photo_paths = robot.take_picture(3, extension)
+    # robot.tts_service.say("Taking pictures...")
+    # extension = "jpg"
+    # photo_paths = robot.take_picture(3, extension)
+    #
+    # print(f"Photo paths: {photo_paths}")
+    # local_picture_paths = file_helpers.retrieve_files_from_robot(photo_paths, "capture", extension, ROBOT_IP, ROBOT_PASS, True)
+    #
+    # print(f"Local picture paths: {local_picture_paths}")
+    # robot.tts_service.say("Pictures taken!")
 
-    print(f"Photo paths: {photo_paths}")
-    local_picture_paths = file_helpers.retrieve_files_from_robot(photo_paths, "capture", extension, ROBOT_IP, ROBOT_PASS, True)
-
-    print(f"Local picture paths: {local_picture_paths}")
-    robot.tts_service.say("Pictures taken!")
+    robot.tts_service.say("Beginning recording...")
+    extension = "wav"
+    robot.begin_record_audio(extension)
+    time.sleep(5)
+    audio_paths = robot.finish_recording_audio()
+    local_audio_paths = file_helpers.retrieve_files_from_robot(audio_paths, "recording", extension, ROBOT_IP, ROBOT_PASS, False)
+    print(f"Local audio paths: {local_audio_paths}")
+    robot.tts_service.say("Recording finished!")

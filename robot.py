@@ -6,12 +6,8 @@ class Robot(object):
     chat = []
 
     # Path Globals
-    #TODO: Update these
-    computer_audio_path = "audio/recording.wav"
-    nao_audio_path = "/home/nao/recording.wav"
-
+    nao_audio_path = "/home/nao/recordings/recording.wav"
     nao_image_path = "/home/nao/recordings/"
-
     image_name = "capture"
 
     def __init__(self, session, token, model, ip):
@@ -24,10 +20,19 @@ class Robot(object):
         self.tts_service = session.service("ALTextToSpeech")
         self.sound_recorder = session.service("ALAudioDevice")
 
+        # Photo capture and sound recording
         self.photo_capture = session.service("ALPhotoCapture")
+        self.audio_recorder = session.service("ALAudioRecorder")
 
     def take_picture(self, n_images, extension):
         self.photo_capture.setResolution(2) # Sets to VGA res, which I believe is the highest we can go
         self.photo_capture.setPictureFormat(extension)
-        photo_paths = self.photo_capture.takePictures(n_images, self.nao_image_path, "capture")
+        photo_paths = self.photo_capture.takePictures(n_images, self.nao_image_path, self.image_name)
         return photo_paths[0]
+
+    def begin_record_audio(self, extension):
+        self.audio_recorder.startMicrophonesRecording(self.nao_audio_path, extension, 16000, [1, 1, 1, 1])
+
+    def finish_recording_audio(self):
+        self.audio_recorder.stopMicrophonesRecording()
+        return [self.nao_audio_path]
