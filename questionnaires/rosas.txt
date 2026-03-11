@@ -1,0 +1,34 @@
+Using the scale provided, how closely are the words below associated with the user?
+
+Use a scale from 1 = definitely not associated to 9 = definitely associated
+
+Happy
+Feeling
+Social
+Organic
+Compassionate
+Emotional
+Capable
+Responsive
+Interactive
+Reliable
+Competent
+Knowledgeable
+Scary
+Strange
+Awkward
+Dangerous
+Awful
+Aggressive
+
+Provide your ratings in json format, eg.
+```
+{
+    "Happy": <your numerical rating>,
+    "Feeling": <your numerical rating>,
+    "Social": <your numerical rating>,
+    ...
+}
+```
+
+Note the response must be parsable from json as is.  Do not include a "json" identifier or code ticks.

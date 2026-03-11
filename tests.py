@@ -1,6 +1,10 @@
 import robot
+import os
 import file_helpers
-import openai_helpers
+import llm_helpers
+import whisper
+
+from dotenv import load_dotenv
 
 def test_image_retrieval(robot: robot.Robot, robot_ip, robot_pass):
     """
@@ -37,14 +41,30 @@ def test_audio_retrieval(robot: robot.Robot, robot_ip, robot_pass):
     print(f"Local audio paths: {local_audio_paths}")
     robot.tts_service.say("Recording finished!")
 
-def test_send_image(gpt_model, gpt_client, image_path):
-    chat = []
-    chat = openai_helpers.add_image_to_chat(chat, image_path, "This is a test of functionality.")
-    _, message = openai_helpers.send_chat(chat, gpt_client, gpt_model)
+def test_send_image(claude_helper: llm_helpers.ClaudeHelper, image_path):
+    chat = claude_helper.add_image_to_chat(image_path, "This is a test of functionality.")
+    _, message = claude_helper.send_chat()
     print(f"Received message: {message}")
 
-def test_transcribe_and_send_audio(gpt_model, gpt_client, audio_path, whisper_model):
-    chat = []
-    chat = openai_helpers.transcribe_and_add_audio_to_chat(chat, audio_path, whisper_model)
-    _, message = openai_helpers.send_chat(chat, gpt_client, gpt_model)
+def test_transcribe_and_send_audio(claude_helper: llm_helpers.ClaudeHelper, audio_path):
+    whisper_model = whisper.load_model("base")
+
+    chat, _ = claude_helper.transcribe_and_add_audio_to_chat(audio_path, whisper_model)
+    _, message = claude_helper.send_chat()
     print(f"Received message: {message}")
+
+def main():
+    load_dotenv()
+    claude_model = "claude-opus-4-6"
+    claude_key = os.getenv("ANTHROPIC_API_KEY")
+
+    claude_helper = llm_helpers.ClaudeHelper(claude_key, claude_model)
+
+    # test_send_image(claude_helper, "pictures/capture_0.jpg")
+
+    # test_transcribe_and_send_audio(claude_helper, "audio/recording_0.wav")
+
+
+
+if __name__ == '__main__':
+    main()

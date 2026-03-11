@@ -1,0 +1,29 @@
+Use the following to rate the overall interaction.
+
+Rate enjoyment on a scale of 1-5, where:
+1. Very low enjoyment - Discomfort and/or frustration
+2. Low enjoyment - Boredom or interaction failure
+3. Neutral enjoyment - Politely keeping up the interaction
+4. High enjoyment - Smooth and effortless interaction
+5. Very high enjoyment - Immersion and/or deeper connection
+
+You will also be asked to rate the following on a scale of 1-5, with 5 being strongly agree and 1 being strongly disagree:
+1. I was satisfied with my conversation with the human.
+2. It was fun talking to the human.
+3. The conversation with the human was interesting.
+4. It felt strange talking to the human.
+
+These ratings will be called "satisfaction", "fun", "interesting" and "strangeness" respectively.
+
+The structure should be as follows:
+```
+{
+    "enjoyment": <your numerical rating>,
+    "satisfaction": <your numerical rating>,
+    "fun": <your numerical rating>,
+    "interesting": <your numerical rating>,
+    "strangeness": <your numerical rating>
+}
+```
+
+Note the response must be parsable from json as is.  Do not include a "json" identifier or code ticks.

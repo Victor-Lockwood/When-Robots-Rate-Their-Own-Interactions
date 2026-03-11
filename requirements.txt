@@ -3,3 +3,4 @@ openai~=2.26.0
 paramiko~=4.0.0
 python-dotenv
 openai-whisper
+anthropic

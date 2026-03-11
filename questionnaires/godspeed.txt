@@ -1,0 +1,44 @@
+Please rate your impression of the human on these scales:
+
+ANTHROPOMORPHISM
+1. Fake             1 2 3 4 5       Natural
+2. Machinelike      1 2 3 4 5       Humanlike
+3. Unconscious      1 2 3 4 5       Conscious
+4. Artificial       1 2 3 4 5       Lifelike
+5. Moving rigidly   1 2 3 4 5       Moving elegantly
+
+ANIMACY
+6. Dead             1 2 3 4 5       Alive
+7. Stagnant         1 2 3 4 5       Lively
+8. Mechanical       1 2 3 4 5       Organic
+9. Artificial       1 2 3 4 5       Lifelike
+10. Inert           1 2 3 4 5       Interactive
+11. Apathetic       1 2 3 4 5       Responsive
+
+LIKEABILITY
+12. Dislike         1 2 3 4 5       Like
+13. Unfriendly      1 2 3 4 5       Friendly
+14. Unkind          1 2 3 4 5       Kind
+15. Unpleasant      1 2 3 4 5       Pleasant
+16. Awful           1 2 3 4 5       Nice
+
+PERCEIVED INTELLIGENCE
+17. Incompetent     1 2 3 4 5       Competent
+18. Ignorant        1 2 3 4 5       Knowledgeable
+19. Irresponsible   1 2 3 4 5       Responsible
+20. Unintelligent   1 2 3 4 5       Intelligent
+21. Foolish         1 2 3 4 5       Sensible
+
+PERCEIVED SAFETY
+22. Anxious         1 2 3 4 5       Relaxed
+23. Calm            1 2 3 4 5       Agitated
+24. Still           1 2 3 4 5       Surprised
+
+Provide your ratings in json format, eg.
+{
+    "1": <your numerical rating>,
+    "2": <your numerical rating>,
+    ...
+}
+
+Note the response must be parsable from json as is.  Do not include a "json" identifier or code ticks.
