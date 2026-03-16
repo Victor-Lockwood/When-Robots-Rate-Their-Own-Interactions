@@ -31,7 +31,7 @@ def retrieve_files_from_robot(file_paths: list, file_name, file_extension, robot
     for idx, file_to_retrieve in enumerate(file_paths):
         local_file_path = f"{local_path}{file_name}_{idx}.{file_extension}"
 
-        print(f"File to retrieve: {file_to_retrieve}")
+        #print(f"File to retrieve: {file_to_retrieve}")
         sftp.get(file_to_retrieve, local_file_path)
         local_files.append(local_file_path)
 

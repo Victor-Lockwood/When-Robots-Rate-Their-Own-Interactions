@@ -2,6 +2,7 @@ from openai import OpenAI
 import llm_helpers
 import json
 import csv
+import os.path
 
 class Robot(object):
     chat = []
@@ -48,6 +49,11 @@ class Robot(object):
         return [self.nao_audio_path]
 
     def exit(self, participant_id):
+        """
+        Exit procedures and questionnaire answering for the agent. Questionnaires are HRI-CUES, Godspeed and ROSAS.
+        :param participant_id: ID of the current participant
+        :return:
+        """
         self.face_tracker.stopTracker()
         self.face_tracker.unregisterAllTargets()
 
@@ -58,6 +64,10 @@ class Robot(object):
         hri_cues = ""
         godspeed = ""
         rosas = ""
+
+        hri_cues_responses_path = "responses/robot_hri_cues_overall.csv"
+        godspeed_responses_path = "responses/robot_godspeed_overall.csv"
+        rosas_responses_path = "responses/robot_rosas_overall.csv"
 
         with open("questionnaires/hri-cues.txt") as f:
             hri_cues = f.read()
@@ -70,6 +80,7 @@ class Robot(object):
 
         acceptable = False
         msg_to_send = "The interaction is now over, please rate your interaction."
+        received = None
 
         while not acceptable:
 
@@ -80,16 +91,23 @@ class Robot(object):
                 received = json.loads(response)
                 acceptable = True
             except ValueError:
-                msg_to_send = "The interaction is now over, please rate your interaction. Please be sure to make sure your response is parsable as json as-is."
+                msg_to_send = "The interaction is now over, please rate your interaction. Please be sure to make sure your response is parsable as json as-is, no code ticks or indication that it is JSON.  Do not apologize."
 
-        hri_cues_scores = [["enjoyment", "satisfaction", "fun", "interesting", "strangeness"],
-                           [received['enjoyment'], received['satisfaction'], received['fun'], received['interesting'], received['strangeness']]]
+        hri_cues_scores = []
 
-        with open(f"responses/{participant_id}_robot_hri_cues_overall.csv", "w", newline='') as f:
+        # Add the headers if the CSV doesn't exist
+        if not os.path.isfile(hri_cues_responses_path):
+            hri_cues_scores.append(["participant_id","enjoyment", "satisfaction", "fun", "interesting", "strangeness"])
+
+        hri_cues_scores.append([participant_id, received['enjoyment'], received['satisfaction'], received['fun'],
+                                received['interesting'], received['strangeness']])
+
+        # Write to the CSV
+        with open(hri_cues_responses_path, "a", newline='') as f:
             writer = csv.writer(f)
             writer.writerows(hri_cues_scores)
 
-        print("Finished HRI-CUES questionnaire.")
+        print(f"Finished HRI-CUES questionnaire. Robot responses saved to {hri_cues_responses_path}")
 
         acceptable = False
         msg_to_send = "The interaction is now over, please rate your interaction."
@@ -103,25 +121,27 @@ class Robot(object):
                 received = json.loads(response)
                 acceptable = True
             except ValueError:
-                msg_to_send = "The interaction is now over, please rate your interaction. Please be sure to make sure your response is parsable as json as-is."
+                msg_to_send = "The interaction is now over, please rate your interaction. Please be sure to make sure your response is parsable as json as-is, no code ticks or indication that it is JSON.  Do not apologize."
 
-        godspeed_scores = [["fake", "machinelike", "unconscious", "artificial", "rigid",
-                           "dead", "stagnant", "mechanical", "artificial", "inert", "apathetic",
-                            "dislike", "unfriendly", "unkind", "unpleasant", "awful",
-                            "incompetent", "ignorant", "irresponsible", "unintelligent", "foolish",
-                            "anxious", "calm", "still"],
-                           [received['1'], received['2'], received['3'], received['4'], received['5'],
+        godspeed_scores = []
+        if not os.path.isfile(godspeed_responses_path):
+            godspeed_scores.append(["participant_id", "fake", "machinelike", "unconscious", "artificial", "rigid",
+                               "dead", "stagnant", "mechanical", "artificial", "inert", "apathetic",
+                                "dislike", "unfriendly", "unkind", "unpleasant", "awful",
+                                "incompetent", "ignorant", "irresponsible", "unintelligent", "foolish",
+                                "anxious", "calm", "still"])
+
+        godspeed_scores.append([participant_id, received['1'], received['2'], received['3'], received['4'], received['5'],
                             received['6'], received['7'], received['8'], received['9'], received['10'], received['11'],
                             received['12'], received['13'], received['14'], received['15'], received['16'],
                             received['17'], received['18'], received['19'], received['20'], received['21'],
-                            received['22'], received['23'], received['24']]
-                           ]
+                            received['22'], received['23'], received['24']])
 
-        with open(f"responses/{participant_id}_robot_godspeed_overall.csv", "w", newline='') as f:
+        with open(godspeed_responses_path, "a", newline='') as f:
             writer = csv.writer(f)
             writer.writerows(godspeed_scores)
 
-        print("Finished Godspeed questionnaire.")
+        print(f"Finished Godspeed questionnaire.  Robot responses saved to {godspeed_responses_path}")
 
         acceptable = False
         msg_to_send = "The interaction is now over, please rate your interaction."
@@ -135,17 +155,21 @@ class Robot(object):
                 received = json.loads(response)
                 acceptable = True
             except ValueError:
-                msg_to_send = "The interaction is now over, please rate your interaction. Please be sure to make sure your response is parsable as json as-is."
+                msg_to_send = "The interaction is now over, please rate your interaction. Please be sure to make sure your response is parsable as json as-is, no code ticks or indication that it is JSON.  Do not apologize."
 
-        rosas_scores = [["Happy", "Feeling", "Social", "Organic", "Compassionate", "Emotional", "Capable", "Responsive",
-                        "Interactive", "Reliable", "Competent", "Knowledgeable", "Scary", "Strange", "Awkward", "Dangerous", "Awful", "Aggressive"],
-                        [received["Happy"], received["Feeling"], received["Social"], received["Organic"], received["Compassionate"],
+        rosas_scores = []
+        if not os.path.isfile(rosas_responses_path):
+            rosas_scores.append(["participant_id", "Happy", "Feeling", "Social", "Organic", "Compassionate", "Emotional", "Capable", "Responsive",
+                        "Interactive", "Reliable", "Competent", "Knowledgeable", "Scary", "Strange", "Awkward", "Dangerous", "Awful", "Aggressive"])
+
+        rosas_scores.append([participant_id, received["Happy"], received["Feeling"], received["Social"], received["Organic"], received["Compassionate"],
                          received["Emotional"], received["Capable"], received["Responsive"], received["Interactive"], received["Reliable"],
                          received["Competent"], received["Knowledgeable"], received["Scary"], received["Strange"], received["Awkward"],
-                         received["Dangerous"], received["Awful"], received["Aggressive"]]]
+                         received["Dangerous"], received["Awful"], received["Aggressive"]])
 
-        with open(f"responses/{participant_id}_robot_rosas_overall.csv", "w", newline='') as f:
+        with open(rosas_responses_path, "a", newline='') as f:
             writer = csv.writer(f)
             writer.writerows(rosas_scores)
 
-        print("Finished ROSAS questionnaire.")
+        print(f"Finished ROSAS questionnaire.  Robot responses saved to {rosas_responses_path}.")
+        print("Finished all questionnaires.")

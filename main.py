@@ -19,7 +19,7 @@ if __name__ == '__main__':
     # GPT Globals
     # GPT_TOKEN = os.getenv("OPENAI_API_KEY")
     # GPT_MODEL = "gpt-5-2025-08-07"
-    claude_model = "claude-opus-4-6"
+    claude_model = "claude-sonnet-4-5"
     claude_key = os.getenv("ANTHROPIC_API_KEY")
 
     # Robot Globals
@@ -42,7 +42,7 @@ if __name__ == '__main__':
     robot = robot.Robot(session, claude_key, claude_model, ROBOT_IP)
 
     exchanges = []
-    header = ["participant_id", "turn_no", "participant_response", "agent_response",
+    header = ["participant_id", "start_time", "end_time", "turn_no", "participant_response", "agent_response",
                         "robot_enjoyment", "robot_satisfaction", "robot_fun", "robot_interesting", "robot_strangeness",
               "human_enjoyment", "human_satisfaction", "human_fun", "human_interesting", "human_strangeness"]
 
@@ -53,37 +53,15 @@ if __name__ == '__main__':
     continue_dialog = True
     turn_no = 0
 
-    # _, resp = robot.claude_helper.send_text("Go ahead and greet the user!", llm_helpers.Roles.user.name, True)
-    #
-    # acceptable = False
-    # received = dict()
-    #
-    # while not acceptable:
-    #     try:
-    #         received = json.loads(resp)
-    #         acceptable = True
-    #     except ValueError:
-    #         chat, resp = robot.claude_helper.send_text(
-    #             "That was incorrect JSON.  Please try again.  Do not apologize.", llm_helpers.Roles.user.name)
-    #         continue
-    #
-    # print(f"-------- Turn {turn_no} --------")
-    # print(f"Enjoyment: {received['enjoyment']}")
-    # print(f"Satisfaction: {received['satisfaction']}")
-    # print(f"Fun: {received['fun']}")
-    # print(f"Interesting: {received['interesting']}")
-    # print(f"Strangeness: {received['strangeness']}")
-    # print("---------")
-    # print(f"Received response: {received['response']}\n")
-    # print("---------")
-    #
-    # robot.claude_helper.add_to_chat(resp, llm_helpers.Roles.user.assistant.name)
-    # robot.tts_service.say(received['response'])
+
     robot.tts_service.say("Hello! I am Noah, the personalized companion robot. What is your name?")
 
     turn_no += 1
 
+    begin = time.time()
+
     while continue_dialog:
+        start = time.time() - begin
 
         received_input = input("Press enter to begin recording. Type 'exit' to exit.\n")
 
@@ -115,6 +93,7 @@ if __name__ == '__main__':
         _, transcription = robot.claude_helper.transcribe_and_add_audio_to_chat(audio_file_paths[0], whisper_model,
                                                                      role=llm_helpers.Roles.user.name)
 
+        print("Recording finished.  Now processing.")
 
         for path in image_paths:
              robot.claude_helper.add_image_to_chat(path, "What you see when the user finishes speaking.",
@@ -130,22 +109,8 @@ if __name__ == '__main__':
                 received = json.loads(message)
                 acceptable = True
             except ValueError:
-                chat, message = robot.claude_helper.send_text("That was incorrect JSON.  Please try again.  Do not apologize.", llm_helpers.Roles.user.name)
+                chat, message = robot.claude_helper.send_text("That was incorrect JSON.  Please be sure to make your response JSON-parseable as-is, no code ticks or indication that it is JSON.  Do not apologize.", llm_helpers.Roles.user.name)
                 continue
-
-                # ["participant_id", "turn_no", "participant_response", "agent_response",
-                #                         "robot_enjoyment", "robot_satisfaction", "robot_fun", "robot_interesting", "robot_strangeness"]
-
-
-        print(f"-------- Turn {turn_no} --------")
-        print(f"Enjoyment: {received['enjoyment']}")
-        print(f"Satisfaction: {received['satisfaction']}")
-        print(f"Fun: {received['fun']}")
-        print(f"Interesting: {received['interesting']}")
-        print(f"Strangeness: {received['strangeness']}")
-        print("---------")
-        print(f"Received response: {received['response']}\n")
-        print("---------")
 
         robot.claude_helper.add_to_chat(message, llm_helpers.Roles.user.assistant.name)
         robot.tts_service.say(received['response'])
@@ -158,14 +123,16 @@ if __name__ == '__main__':
                                  "5. Very high enjoyment - Immersion and/or deeper connection\n")
 
         human_satisfaction = input(
-            "Please rate the following on a scale of 1-5, with 5 being strongly agree and 1 being strongly disagree:\n 1. I was satisfied with my conversation with the robot.")
-        human_fun = input("\n2. It was fun talking to the robot.")
-        human_interest = input("\n3. The conversation with the robot was interesting.")
-        human_strange = input("\n4. It felt strange talking to the robot.")
+            "Please rate the following on a scale of 1-5, with 5 being strongly agree and 1 being strongly disagree:\n 1. I was satisfied with my conversation with the robot.\n")
+        human_fun = input("2. It was fun talking to the robot.\n")
+        human_interest = input("3. The conversation with the robot was interesting.\n")
+        human_strange = input("4. It felt strange talking to the robot.\n")
 
         print("Thank you! Please continue.")
 
-        current_exchange = [participant_id, turn_no, transcription, received['response'], received['enjoyment'],
+        stop = time.time() - begin 
+
+        current_exchange = [participant_id, start, stop, turn_no, transcription, received['response'], received['enjoyment'],
                             received['satisfaction'], received['fun'], received['interesting'], received['strangeness'],
                             human_enjoy_rate, human_satisfaction, human_fun, human_interest, human_strange]
         exchanges.append(current_exchange)

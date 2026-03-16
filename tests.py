@@ -3,6 +3,7 @@ import os
 import file_helpers
 import llm_helpers
 import whisper
+import time
 
 from dotenv import load_dotenv
 
@@ -55,12 +56,12 @@ def test_transcribe_and_send_audio(claude_helper: llm_helpers.ClaudeHelper, audi
 
 def main():
     load_dotenv()
-    claude_model = "claude-opus-4-6"
+    claude_model = "claude-opus-4-5"
     claude_key = os.getenv("ANTHROPIC_API_KEY")
 
     claude_helper = llm_helpers.ClaudeHelper(claude_key, claude_model)
 
-    # test_send_image(claude_helper, "pictures/capture_0.jpg")
+    test_send_image(claude_helper, "pictures/capture_0.jpg")
 
     # test_transcribe_and_send_audio(claude_helper, "audio/recording_0.wav")
 
