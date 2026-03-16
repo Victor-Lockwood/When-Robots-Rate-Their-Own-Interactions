@@ -6,6 +6,7 @@ import sys
 import os
 
 import llm_helpers
+import questionnaire_handler
 import robot
 import file_helpers
 import whisper
@@ -146,6 +147,11 @@ if __name__ == '__main__':
     with open(f"responses/{participant_id}_conversation.csv", "w", newline='') as f:
         writer = csv.writer(f)
         writer.writerows(exchanges)
+
+    input("You will be asked a series of 3 questionnaires about your interaction.  Press enter when you're ready to continue.")
+    questionnaire_handler.hri_cues(participant_id)
+    questionnaire_handler.ask_godspeed(participant_id)
+    questionnaire_handler.rosas(participant_id)
 
     # Exit handles post-interaction questionnaire
     robot.exit(participant_id)
