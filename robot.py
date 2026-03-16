@@ -125,8 +125,8 @@ class Robot(object):
 
         godspeed_scores = []
         if not os.path.isfile(godspeed_responses_path):
-            godspeed_scores.append(["participant_id", "fake", "machinelike", "unconscious", "artificial", "rigid",
-                               "dead", "stagnant", "mechanical", "artificial", "inert", "apathetic",
+            godspeed_scores.append(["participant_id", "fake", "machinelike", "unconscious", "artificial_anthro", "rigid",
+                               "dead", "stagnant", "mechanical", "artificial_animacy", "inert", "apathetic",
                                 "dislike", "unfriendly", "unkind", "unpleasant", "awful",
                                 "incompetent", "ignorant", "irresponsible", "unintelligent", "foolish",
                                 "anxious", "calm", "still"])

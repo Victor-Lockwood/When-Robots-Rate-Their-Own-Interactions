@@ -41,8 +41,8 @@ def ask_godspeed(participant_id):
 
     godspeed_scores = []
     if not os.path.isfile(godspeed_responses_path):
-        godspeed_scores.append(["participant_id", "fake", "machinelike", "unconscious", "artificial", "rigid",
-                                "dead", "stagnant", "mechanical", "artificial", "inert", "apathetic",
+        godspeed_scores.append(["participant_id", "fake", "machinelike", "unconscious", "artificial_anthro", "rigid",
+                                "dead", "stagnant", "mechanical", "artificial_animacy", "inert", "apathetic",
                                 "dislike", "unfriendly", "unkind", "unpleasant", "awful",
                                 "incompetent", "ignorant", "irresponsible", "unintelligent", "foolish",
                                 "anxious", "calm", "still"])
@@ -99,24 +99,24 @@ def rosas(participant_id):
     print("Using the scale provided, how closely are the words below associated with the human?")
 
     print("Use a scale from 1 = definitely not associated to 9 = definitely associated\n")
-    happy = input("Happy")
-    feeling = input("Feeling")
-    social = input("Social")
-    organic = input("Organic")
-    compassionate = input("Compassionate")
-    emotional = input("Emotional")
-    capable = input("Capable")
-    responsive = input("Responsive")
-    interactive = input("Interactive")
-    reliable = input("Reliable")
-    competent = input("Competent")
-    knowledgeable = input("Knowledgeable")
-    scary = input("Scary")
-    strange = input("Strange")
-    awkward = input("Awkward")
-    dangerous = input("Dangerous")
-    awful = input("Awful")
-    aggressive = input("Aggressive")
+    happy = input("Happy\n")
+    feeling = input("Feeling\n")
+    social = input("Social\n")
+    organic = input("Organic\n")
+    compassionate = input("Compassionate\n")
+    emotional = input("Emotional\n")
+    capable = input("Capable\n")
+    responsive = input("Responsive\n")
+    interactive = input("Interactive\n")
+    reliable = input("Reliable\n")
+    competent = input("Competent\n")
+    knowledgeable = input("Knowledgeable\n")
+    scary = input("Scary\n")
+    strange = input("Strange\n")
+    awkward = input("Awkward\n")
+    dangerous = input("Dangerous\n")
+    awful = input("Awful\n")
+    aggressive = input("Aggressive\n")
 
     rosas_scores = []
     if not os.path.isfile(rosas_responses_path):

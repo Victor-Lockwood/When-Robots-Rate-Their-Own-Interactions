@@ -4,6 +4,7 @@ import file_helpers
 import llm_helpers
 import whisper
 import time
+import questionnaire_handler
 
 from dotenv import load_dotenv
 
@@ -54,6 +55,12 @@ def test_transcribe_and_send_audio(claude_helper: llm_helpers.ClaudeHelper, audi
     _, message = claude_helper.send_chat()
     print(f"Received message: {message}")
 
+def test_questionnaires():
+    id = "test"
+    questionnaire_handler.hri_cues(id)
+    questionnaire_handler.ask_godspeed(id)
+    questionnaire_handler.rosas(id)
+
 def main():
     load_dotenv()
     claude_model = "claude-opus-4-5"
@@ -61,7 +68,8 @@ def main():
 
     claude_helper = llm_helpers.ClaudeHelper(claude_key, claude_model)
 
-    test_send_image(claude_helper, "pictures/capture_0.jpg")
+    # test_send_image(claude_helper, "pictures/capture_0.jpg")
+    test_questionnaires()
 
     # test_transcribe_and_send_audio(claude_helper, "audio/recording_0.wav")
 
