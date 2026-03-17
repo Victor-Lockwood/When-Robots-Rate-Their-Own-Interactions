@@ -96,7 +96,7 @@ def hri_cues(participant_id):
 def rosas(participant_id):
     rosas_responses_path = "responses/human_rosas_overall.csv"
 
-    print("Using the scale provided, how closely are the words below associated with the human?")
+    print("Using the scale provided, how closely are the words below associated with the robot?")
 
     print("Use a scale from 1 = definitely not associated to 9 = definitely associated\n")
     happy = input("Happy\n")

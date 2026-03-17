@@ -61,6 +61,11 @@ def test_questionnaires():
     questionnaire_handler.ask_godspeed(id)
     questionnaire_handler.rosas(id)
 
+def test_archive():
+    participant_id = "test"
+    is_start = True
+    file_helpers.archive_images(participant_id, 1, is_start)
+
 def main():
     load_dotenv()
     claude_model = "claude-opus-4-5"
@@ -69,9 +74,9 @@ def main():
     claude_helper = llm_helpers.ClaudeHelper(claude_key, claude_model)
 
     # test_send_image(claude_helper, "pictures/capture_0.jpg")
-    test_questionnaires()
-
+    # test_questionnaires()
     # test_transcribe_and_send_audio(claude_helper, "audio/recording_0.wav")
+    test_archive()
 
 
 

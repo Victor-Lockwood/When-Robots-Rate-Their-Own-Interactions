@@ -1,5 +1,6 @@
 import os
 import paramiko
+import shutil
 import whisper
 
 def retrieve_files_from_robot(file_paths: list, file_name, file_extension, robot_ip, robot_pass, is_image=True) -> list:
@@ -39,7 +40,28 @@ def retrieve_files_from_robot(file_paths: list, file_name, file_extension, robot
 
     return local_files
 
+
 def transcribe_audio(audio_path, whisper_model):
     result = whisper_model.transcribe(audio_path)
     transcription = result["text"]
     return transcription
+
+
+def archive_images(participant_id, turn_no, is_start):
+    dir_path = f"archive/{participant_id}"
+    source_path = "pictures"
+
+    if not(os.path.exists(dir_path)):
+        os.makedirs(dir_path)
+
+    files = os.listdir(source_path)
+
+    counter = 0
+    for file in files:
+        filename = f"/{participant_id}_{turn_no}"
+        if is_start:
+            filename += f"_start{counter}.jpg"
+        else:
+            filename += f"_end{counter}.jpg"
+        shutil.copy(source_path + "/" + file, dir_path + filename)
+        counter += 1

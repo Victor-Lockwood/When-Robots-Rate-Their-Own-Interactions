@@ -11,10 +11,27 @@ import robot
 import file_helpers
 import whisper
 import csv
+import argparse
 
 from dotenv import load_dotenv
 
 if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument("-p", "--pictures", help="Use pictures, 0 or 1")
+    args = parser.parse_args()
+
+    use_pictures = True
+
+    if args.pictures:
+        use_pictures = int(args.pictures)
+
+        if not use_pictures:
+            print("Will not use pictures.")
+            input("Press enter to continue.")
+        else:
+            print("Will use pictures.")
+            input("Press enter to continue.")
+
     load_dotenv()
 
     # GPT Globals
@@ -75,12 +92,16 @@ if __name__ == '__main__':
 
         # Start recording, and in the meantime take a couple pictures and add them to the chat
         robot.begin_record_audio("wav")
-        nao_image_paths = robot.take_picture(2, "jpg")
-        image_paths = file_helpers.retrieve_files_from_robot(nao_image_paths, "capture", "jpg", ROBOT_IP, ROBOT_PASS)
 
-        for path in image_paths:
-            robot.claude_helper.add_image_to_chat(path, "What you see when the user starts speaking.",
-                                                  role=llm_helpers.Roles.user.name)
+
+        if use_pictures:
+            nao_image_paths = robot.take_picture(2, "jpg")
+            image_paths = file_helpers.retrieve_files_from_robot(nao_image_paths, "capture", "jpg", ROBOT_IP, ROBOT_PASS)
+
+            for path in image_paths:
+                robot.claude_helper.add_image_to_chat(path, "What you see when the user starts speaking.",
+                                                      role=llm_helpers.Roles.user.name)
+            file_helpers.archive_images(participant_id, turn_no, True)
 
         input("Press enter to stop recording.")
 
@@ -88,17 +109,21 @@ if __name__ == '__main__':
         # We take the pictures as the audio finishes, but we add them to the end because they occurred after the user finished speaking.
         nao_audio_file_paths = robot.finish_recording_audio()
         audio_file_paths = file_helpers.retrieve_files_from_robot(nao_audio_file_paths, "recording", "wav", ROBOT_IP, ROBOT_PASS, is_image=False)
-        nao_image_paths = robot.take_picture(2, "jpg")
 
-        image_paths = file_helpers.retrieve_files_from_robot(nao_image_paths, "capture", "jpg", ROBOT_IP, ROBOT_PASS)
+        if use_pictures:
+            nao_image_paths = robot.take_picture(2, "jpg")
+            image_paths = file_helpers.retrieve_files_from_robot(nao_image_paths, "capture", "jpg", ROBOT_IP, ROBOT_PASS)
+
         _, transcription = robot.claude_helper.transcribe_and_add_audio_to_chat(audio_file_paths[0], whisper_model,
                                                                      role=llm_helpers.Roles.user.name)
 
         print("Recording finished.  Now processing.")
 
-        for path in image_paths:
-             robot.claude_helper.add_image_to_chat(path, "What you see when the user finishes speaking.",
-                                                          role=llm_helpers.Roles.user.name)
+        if use_pictures:
+            for path in image_paths:
+                 robot.claude_helper.add_image_to_chat(path, "What you see when the user finishes speaking.",
+                                                              role=llm_helpers.Roles.user.name)
+            file_helpers.archive_images(participant_id, turn_no, False)
 
         chat, message = robot.claude_helper.send_chat()
 
@@ -131,7 +156,7 @@ if __name__ == '__main__':
 
         print("Thank you! Please continue.")
 
-        stop = time.time() - begin 
+        stop = time.time() - begin
 
         current_exchange = [participant_id, start, stop, turn_no, transcription, received['response'], received['enjoyment'],
                             received['satisfaction'], received['fun'], received['interesting'], received['strangeness'],
