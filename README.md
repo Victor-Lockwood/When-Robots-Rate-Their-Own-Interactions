@@ -34,7 +34,7 @@ At the end of the interaction, the same questions are asked to rate the overall 
 If you are looking to use this code specifically for using the chat loop, I have created a better solution [here](https://github.com/Victor-Lockwood/Nao-Voice-Chat).  That repository uses realtime speech detection and transcription from the Nao's front mic stream to have a more natural conversation than the push-to-talk-esque solution presented here.  That code makes use of Ollama and local LLMs, so no API key is required.
 
 # Citation
-If you use this code in your own work, please cite us:
+The associated paper can be found [here](https://ieeexplore.ieee.org/abstract/document/11714686). If you use this code in your own work, please cite us:
 ```
 @INPROCEEDINGS{11714686,
   author={Lockwood, Victor and Mahmud, Hasan and Khojasteh, Mohammad Javad and David, Prabu and Heard, Jamison},
